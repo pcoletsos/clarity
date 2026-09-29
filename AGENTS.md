@@ -68,3 +68,8 @@ Canonical spec and tooling live in `koletsos-portfolio`:
 - Protocol: https://github.com/pcoletsos/koletsos-portfolio/blob/main/docs/agent-execution-protocol.md
 - Scripts: https://github.com/pcoletsos/koletsos-portfolio/tree/main/scripts
   (`github-agent-receipt.ps1`, `github-agent-needs-input.ps1`, `github-agent-queue.ps1`)
+# AGENTS.md
+
+## Machine Tooling
+- **Reddit Scraping Tool:** To scrape Reddit posts, threads, or comments, use the globally available CLI command:
+  `reddit-scrape "<REDDIT_URL_OR_ID>" --max-comments 30 --format markdown`
