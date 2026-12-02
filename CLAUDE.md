@@ -16,8 +16,8 @@ Do not answer milestone or release questions from markdown snapshots alone.
 - Reuse or create a GitHub issue before non-trivial implementation.
 - Every non-trivial issue needs a milestone. Use `Backlog` when no thematic milestone fits.
 - Create a correctly named branch before editing.
-- Keep the PR title in Conventional Commit format so the final squash commit is compliant.
-- Squash is the normal merge path. Rebase is a maintainer exception.
+- Keep the PR title and every commit subject in Conventional Commit format: rebase merge lands each commit on `main`.
+- Rebase is the normal merge path. Squash is a maintainer exception.
 - Keep schema changes paired with a migration and call out the impact in the PR.
 
 Quick prompt shorthand is defined in `CONTRIBUTING.md`:
