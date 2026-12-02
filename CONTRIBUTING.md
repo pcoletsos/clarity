@@ -34,7 +34,7 @@ Only a narrow docs-only exception may skip issue creation.
 5. Create a work branch from `main` using the canonical naming scheme.
 6. Implement the change and run the relevant validation.
 7. Open a pull request with the required template fields completed.
-8. Merge with squash as the normal path. Rebase is a maintainer-only exception.
+8. Merge with rebase as the normal path, so each commit lands on `main` as written. Squash is a maintainer-only exception.
 
 Agents should create missing issues and milestones automatically when the work
 requires them. Do not start non-trivial implementation directly on `main`.
@@ -48,7 +48,7 @@ commands.
 - `record it`: commit current changes
 - `publish it`: push current branch
 - `propose it`: open or update the PR
-- `land it`: squash-merge the PR after checks and approval
+- `land it`: rebase-merge the PR (`gh pr merge --rebase`) after checks and approval
 - `ship it`: commit + push + PR
 - `finish it`: commit + push + PR + merge
 - `finish it for #<id>`: canonical full-flow shorthand tied to an issue
@@ -88,7 +88,9 @@ Intermediate commit messages are not a blocking policy surface.
 The enforced Conventional Commit format applies to:
 
 - the pull request title
-- the final squash commit message
+- every commit on the PR branch (rebase merge lands each one on `main`)
+
+PR branches contain no merge commits: update a branch by rebasing it onto `main`.
 
 Required format:
 
@@ -130,8 +132,8 @@ Use the PR template checkboxes to declare this exception explicitly.
 ## Merge policy
 
 - `main` is the integration branch.
-- Squash merge is the normal and documented merge path.
-- Rebase merge remains available only as a maintainer exception.
+- Rebase merge is the normal and documented merge path.
+- Squash merge remains available only as a maintainer exception.
 - Merge commits should stay disabled.
 
 ## Required checks

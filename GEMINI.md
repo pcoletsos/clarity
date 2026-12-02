@@ -16,8 +16,8 @@ for this repository.
 - Reuse or create a GitHub issue before non-trivial implementation.
 - Every non-trivial issue needs a milestone. Use `Backlog` when no thematic milestone fits.
 - Create a correctly named branch before editing: `actor/type/scope/task-id`.
-- Keep PR titles in Conventional Commit format so the final squash commit is compliant.
-- Normal merge path is squash. Rebase is maintainer-only.
+- Keep the PR title and every commit subject in Conventional Commit format: rebase merge lands each commit on `main`.
+- Normal merge path is rebase. Squash is maintainer-only.
 - Call out Prisma migration impact when schema files change.
 
 Quick prompt shorthand is defined in `CONTRIBUTING.md`:
