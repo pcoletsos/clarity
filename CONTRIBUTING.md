@@ -11,23 +11,18 @@ process.
 - `README.md` is the repo orientation layer.
 - `DEVELOPMENT.md` is the local setup and runtime guide.
 
-## Non-trivial changes are issue-first
+## Every change is issue-first
 
-Treat the following as non-trivial and route them through a GitHub issue before
-implementation:
-
-- frontend, API, auth, database, schema, migration, infrastructure, docs, or workflow changes
-- refactors, test/tooling work, or repo-admin changes that affect delivery
-- changes to `.github/` surfaces, CI, or branch protection
-
-Only a narrow docs-only exception may skip issue creation.
+The issue rule in [AGENTS.md](AGENTS.md) applies: no work and no PR without a
+GitHub issue. It also names the only exceptions. The `issue-rule` check enforces
+it on every PR.
 
 ### Required workflow
 
 1. Search GitHub issues and milestones first.
 2. Reuse an existing issue if it already covers the work.
 3. If no matching issue exists, create one before implementation starts.
-4. Every non-trivial issue must have a milestone:
+4. Every issue must have a milestone:
    - Use an existing thematic milestone when it clearly fits.
    - Use `Backlog` when no thematic milestone fits.
    - Create a new thematic milestone only for a genuine new workstream or roadmap bucket.
@@ -37,7 +32,7 @@ Only a narrow docs-only exception may skip issue creation.
 8. Merge with rebase as the normal path, so each commit lands on `main` as written. Squash is a maintainer-only exception.
 
 Agents should create missing issues and milestones automatically when the work
-requires them. Do not start non-trivial implementation directly on `main`.
+requires them. Do not work directly on `main`.
 
 ## Quick agent prompts
 
@@ -104,7 +99,7 @@ Allowed `type` and `scope` values match the branch naming tables above.
 
 Every normal PR must include:
 
-- a linked issue
+- a linked issue: `Closes #<number>`, or `Part of #<number>` when more PRs follow
 - a short summary of what changed and why
 - the affected scope
 - the validation that was run
@@ -116,18 +111,11 @@ Conditionally required:
 - docs impact when behavior or contributor flow changed
 - rollback notes for risky or production-impacting changes
 
-### Trivial docs-only exception
+### PRs without an issue
 
-Issue-less PRs are allowed only when every changed file is limited to Markdown or
-plain text docs and the PR does not touch any of the following:
-
-- workflows
-- configs
-- schemas
-- scripts
-- code-bearing paths
-
-Use the PR template checkboxes to declare this exception explicitly.
+Only the exceptions in the issue rule may go without one, such as a small
+Markdown fix. Write `No issue: <reason>` in the PR description. The limits are in
+`.github/issue-rule.json`.
 
 ## Merge policy
 

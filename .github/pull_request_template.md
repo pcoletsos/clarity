@@ -1,7 +1,8 @@
 ## Linked issue
 
-- [ ] This PR links to an issue.
-- Linked issue: #
+<!-- `Part of #123` when more PRs follow. A small docs fix may say `No issue: <reason>`. -->
+
+Closes #
 
 ## Summary
 

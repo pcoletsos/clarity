@@ -57,14 +57,6 @@ function changedFiles() {
   return []
 }
 
-function hasLinkedIssue(body) {
-  return /(?:Fix|Close|Resolve)s?\s+#\d+|Linked issue:\s*#\d+/i.test(body)
-}
-
-function isDocsOnly(files) {
-  return files.length > 0 && files.every((file) => /\.(md|txt)$/i.test(file))
-}
-
 function isChecked(body, label) {
   const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return new RegExp(`- \\[x\\] ${escaped}`, 'i').test(body)
@@ -89,10 +81,6 @@ if (title && !TITLE_RE.test(title)) {
 }
 
 if (body) {
-  if (!hasLinkedIssue(body) && !isDocsOnly(files)) {
-    errors.push('PR body must link the issue or use a docs-only exception.')
-  }
-
   if (/prisma\/schema\.prisma|prisma\/migrations\//i.test(files.join('\n'))) {
     const hasSchemaSection = /database\s*\/\s*schema impact/i.test(body)
     const marksNoSchemaChange = isChecked(body, 'No database or schema changes')

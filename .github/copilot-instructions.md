@@ -6,7 +6,7 @@ contract for this repository.
 ## Working rules
 
 - GitHub is the live source of truth for issues, milestones, CI, and releases.
-- Non-trivial changes require an issue and a milestone before implementation.
+- Every change needs an issue with a milestone first. Follow the issue rule in `AGENTS.md`.
 - Use the canonical branch format: `<actor>/<type>/<scope>/<task>-<id>`.
 - Keep PR titles and every commit subject in Conventional Commit format (PRs land with rebase merge).
 - Keep Prisma schema changes paired with migrations and mention the impact in the PR.
