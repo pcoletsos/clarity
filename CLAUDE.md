@@ -13,8 +13,8 @@ Do not answer milestone or release questions from markdown snapshots alone.
 
 ## Workflow reminders
 
-- Reuse or create a GitHub issue before non-trivial implementation.
-- Every non-trivial issue needs a milestone. Use `Backlog` when no thematic milestone fits.
+- Follow the issue rule in `AGENTS.md`: no work and no PR without a GitHub issue.
+- Every issue needs a milestone. Use `Backlog` when no thematic milestone fits.
 - Create a correctly named branch before editing.
 - Keep the PR title and every commit subject in Conventional Commit format: rebase merge lands each commit on `main`.
 - Rebase is the normal merge path. Squash is a maintainer exception.
